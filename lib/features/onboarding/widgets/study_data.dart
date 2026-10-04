@@ -4,7 +4,7 @@ import 'package:gap/gap.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:workspace_booking/features/onboarding/widgets/card_widget.dart';
 import 'package:workspace_booking/features/onboarding/widgets/circle_icon_container.dart';
-import 'package:workspace_booking/features/onboarding/widgets/text_field_label.dart';
+import 'package:workspace_booking/features/onboarding/widgets/dropdown_menu_label.dart';
 
 class StudyData extends StatelessWidget {
   const StudyData({super.key});
@@ -35,20 +35,45 @@ class StudyData extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: TextFieldLabel(label: 'السن', hint: ''),
+                child: DropdownMenuLabel(
+                  items: ['item1', 'item2', 'item3'],
+                  label: 'السن',
+                  onChanged: (value) {},
+                  value: 'item1',
+                ),
               ),
               Gap(12.w),
               Expanded(
-                child: TextFieldLabel(label: 'النوع', hint: ''),
+                child: DropdownMenuLabel(
+                  items: ['male', 'female'],
+                  label: 'النوع',
+                  onChanged: (value) {},
+                  value: 'male',
+                ),
               ),
             ],
           ),
           Gap(14.h),
-          TextFieldLabel(label: 'الدرجة العلمية', hint: ''),
+          DropdownMenuLabel(
+            items: ['item1', 'item2', 'item3'],
+            label: 'الدرجة العلمية',
+            onChanged: (value) {},
+            value: 'item1',
+          ),
           Gap(14.h),
-          TextFieldLabel(label: 'الكلية', hint: ''),
+          DropdownMenuLabel(
+            items: ['item1', 'item2', 'item3'],
+            label: 'الكلية',
+            onChanged: (value) {},
+            value: 'item1',
+          ),
           Gap(14.h),
-          TextFieldLabel(label: 'المحافظة', hint: ''),
+          DropdownMenuLabel(
+            items: ['item1', 'item2', 'item3'],
+            label: 'المحافظة',
+            onChanged: (value) {},
+            value: 'item1',
+          ),
         ],
       ),
     );

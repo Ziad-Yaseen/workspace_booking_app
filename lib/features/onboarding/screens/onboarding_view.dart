@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
+import 'package:workspace_booking/core/routes/route_names.dart';
 import 'package:workspace_booking/features/onboarding/widgets/onboarding_background.dart';
 import 'package:workspace_booking/features/onboarding/widgets/onboarding_header.dart';
 import 'package:workspace_booking/features/onboarding/widgets/personal_data.dart';
@@ -35,7 +37,11 @@ class _OnboardingViewState extends State<OnboardingView> {
               Gap(28.h),
               TextIconRow(),
               Gap(28.h),
-              SaveAndStartButton(onPressed: () {}),
+              SaveAndStartButton(
+                onPressed: () {
+                  context.pushNamed(RouteNames.home);
+                },
+              ),
               Gap(24.h),
             ],
           ),

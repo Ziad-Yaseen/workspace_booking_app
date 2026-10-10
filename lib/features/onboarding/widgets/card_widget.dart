@@ -14,7 +14,7 @@ class CardWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(32.r),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.35),
+            color: Colors.black.withValues(alpha: 0.25),
             offset: const Offset(0, 25),
             blurRadius: 50,
             spreadRadius: -12,
@@ -27,11 +27,11 @@ class CardWidget extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(32.r),
         child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 24.0, sigmaY: 24.0),
+          filter: ImageFilter.blur(sigmaX: 40.0, sigmaY: 40.0),
           child: Container(
             padding: EdgeInsets.all(20.w),
             decoration: BoxDecoration(
-              color: const Color(0xFF152221).withValues(alpha: 0.7),
+              color: Colors.white.withValues(alpha: 0.07),
               // Border radius isn't strictly needed here since ClipRRect handles it,
               // but it's safe to keep.
               borderRadius: BorderRadius.circular(32.r),

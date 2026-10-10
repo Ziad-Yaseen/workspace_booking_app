@@ -30,13 +30,14 @@ class CustomTextField extends StatelessWidget {
       autofocus: false,
       onTapOutside: (event) {
         FocusManager.instance.primaryFocus?.unfocus();
-      },
+      },  
       initialValue: initial,
       onChanged: onChanged,
       validator: validator,
       keyboardType: keyboard,
       textDirection: ltr ? TextDirection.ltr : null,
       decoration: InputDecoration(
+        // contentPadding: EdgeInsets.symmetric(vertical: 16, horizontal: 16),
         suffixIcon: suffixIcon != null
             ? Icon(suffixIcon, color: const Color(0xFF859490))
             : null,

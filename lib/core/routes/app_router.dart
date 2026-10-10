@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:workspace_booking/core/routes/route_names.dart';
+import 'package:workspace_booking/features/home/screens/home_view.dart';
 import 'package:workspace_booking/features/onboarding/screens/onboarding_view.dart';
 import 'package:workspace_booking/features/splash/screens/splash_view.dart';
 import 'package:workspace_booking/views/home_page.dart';
@@ -40,7 +41,7 @@ class AppRouter {
         name: RouteNames.home,
         pageBuilder: (context, state) => CustomTransitionPage(
           key: state.pageKey,
-          child: const HomePage(),
+          child: const HomeView(),
           transitionsBuilder: (context, animation, secondaryAnimation, child) {
             return FadeTransition(opacity: animation, child: child);
           },

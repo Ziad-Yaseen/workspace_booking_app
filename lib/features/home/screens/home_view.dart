@@ -6,7 +6,6 @@ import 'package:workspace_booking/features/home/widgets/book_now_button.dart';
 import 'package:workspace_booking/features/home/widgets/have_good_day_widget.dart';
 import 'package:workspace_booking/features/home/widgets/home_app_bar.dart';
 import 'package:workspace_booking/features/home/widgets/home_bg.dart';
-import 'package:workspace_booking/features/home/widgets/reservation_details.dart';
 import 'package:workspace_booking/features/home/widgets/reservation_details_widget.dart';
 import 'package:workspace_booking/features/home/widgets/reservation_status.dart';
 

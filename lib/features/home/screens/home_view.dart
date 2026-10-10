@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:workspace_booking/features/home/widgets/have_good_day_widget.dart';
 import 'package:workspace_booking/features/home/widgets/home_app_bar.dart';
 import 'package:workspace_booking/features/home/widgets/home_bg.dart';
+import 'package:workspace_booking/features/home/widgets/reservation_details_widget.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
@@ -19,6 +21,17 @@ class HomeView extends StatelessWidget {
               const HomeAppBar(),
               Gap(14.h),
               const HaveGoodDayWidget(),
+              Gap(8.h),
+              Text(
+                'أهلا ',
+                style: GoogleFonts.cairo(
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w700,
+                  color: const Color(0xFFBBCAC6),
+                ),
+              ),
+              Gap(128.h),
+              const ReservationDetailsWidget(),
             ],
           ),
         ),

@@ -11,7 +11,7 @@ class HomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xFF04100F),
+      backgroundColor: const Color(0xFF04100F),
       body: HomeBG(
         child: Center(
           child: Column(

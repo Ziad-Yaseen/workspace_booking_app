@@ -4,7 +4,6 @@ import 'package:workspace_booking/core/routes/route_names.dart';
 import 'package:workspace_booking/features/home/screens/home_view.dart';
 import 'package:workspace_booking/features/onboarding/screens/onboarding_view.dart';
 import 'package:workspace_booking/features/splash/screens/splash_view.dart';
-import 'package:workspace_booking/views/home_page.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(

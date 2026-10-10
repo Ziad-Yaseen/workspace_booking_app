@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../data/repositories/booking_repository.dart';
-import '../data/repositories/profile_repository.dart';
-import '../viewmodels/home_view_model.dart';
-import '../features/onboarding/screens/onboarding_page.dart';
+import '../../../data/repositories/booking_repository.dart';
+import '../../../data/repositories/profile_repository.dart';
+import '../../../viewmodels/home_view_model.dart';
+import '../../onboarding/screens/onboarding_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});

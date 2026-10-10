@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:workspace_booking/core/routes/route_names.dart';
+import 'package:workspace_booking/features/onboarding/widgets/delete_my_data.dart';
 import 'package:workspace_booking/features/onboarding/widgets/onboarding_background.dart';
 import 'package:workspace_booking/features/onboarding/widgets/onboarding_header.dart';
 import 'package:workspace_booking/features/onboarding/widgets/personal_data.dart';
@@ -11,7 +12,8 @@ import 'package:workspace_booking/features/onboarding/widgets/study_data.dart';
 import 'package:workspace_booking/features/onboarding/widgets/text_icon_row.dart';
 
 class OnboardingView extends StatefulWidget {
-  const OnboardingView({super.key});
+  const OnboardingView({super.key, this.isEdit = false});
+  final bool isEdit;
 
   @override
   State<OnboardingView> createState() => _OnboardingViewState();
@@ -29,19 +31,22 @@ class _OnboardingViewState extends State<OnboardingView> {
           child: Column(
             crossAxisAlignment: .start,
             children: [
-              OnboardingHeader(),
+              if (!widget.isEdit) const OnboardingHeader(),
               Gap(24.h),
-              PersonalDataWidget(),
+              const PersonalDataWidget(),
               Gap(16.h),
-              StudyData(),
+              const StudyData(),
               Gap(28.h),
-              TextIconRow(),
+              const TextIconRow(),
               Gap(28.h),
               SaveAndStartButton(
+                isEdit: widget.isEdit,
                 onPressed: () {
-                  context.pushNamed(RouteNames.home);
+                  widget.isEdit ? null : context.pushNamed(RouteNames.home);
                 },
               ),
+              Gap(8.h),
+              if (widget.isEdit) DeleteMyData(onPressed: () {}),
               Gap(24.h),
             ],
           ),

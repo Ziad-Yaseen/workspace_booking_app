@@ -18,11 +18,10 @@ class SplashView extends StatefulWidget {
 }
 
 class _SplashViewState extends State<SplashView> {
-
   void _navigateToNextScreen() {
     Future.delayed(const Duration(seconds: 2), () {
       if (mounted) {
-        context.go(RouteNames.onboarding);
+        context.go(RouteNames.onboarding, extra: false);
       }
     });
   }
@@ -32,6 +31,7 @@ class _SplashViewState extends State<SplashView> {
     super.initState();
     _navigateToNextScreen();
   }
+
   @override
   Widget build(BuildContext context) {
     return SplashBackgroundWidget(

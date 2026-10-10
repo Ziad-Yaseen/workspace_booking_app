@@ -25,14 +25,18 @@ class AppRouter {
       GoRoute(
         path: RouteNames.onboarding,
         name: RouteNames.onboarding,
-        pageBuilder: (context, state) => CustomTransitionPage(
-          key: state.pageKey,
-          child: const OnboardingView(),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-          transitionDuration: const Duration(milliseconds: 400),
-        ),
+        pageBuilder: (context, state) {
+          final extraData = state.extra as bool;
+          return CustomTransitionPage(
+            key: state.pageKey,
+            child: OnboardingView(isEdit: extraData),
+            transitionsBuilder:
+                (context, animation, secondaryAnimation, child) {
+                  return FadeTransition(opacity: animation, child: child);
+                },
+            transitionDuration: const Duration(milliseconds: 400),
+          );
+        },
       ),
 
       GoRoute(

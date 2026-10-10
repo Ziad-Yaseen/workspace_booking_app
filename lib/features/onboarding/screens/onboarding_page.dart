@@ -5,7 +5,7 @@ import '../../../core/constants/constants.dart';
 import '../../../data/models/user_profile.dart';
 import '../../../data/repositories/profile_repository.dart';
 import '../../../viewmodels/onboarding_view_model.dart';
-import '../../../views/home_page.dart';
+import '../../home/screens/home_page.dart';
 
 class OnboardingPage extends StatelessWidget {
   const OnboardingPage({super.key, this.existing});

@@ -3,9 +3,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class SaveAndStartButton extends StatelessWidget {
-  final VoidCallback onPressed;
+  const SaveAndStartButton({
+    super.key,
+    required this.onPressed,
+    this.isEdit = false,
+  });
 
-  const SaveAndStartButton({super.key, required this.onPressed});
+  final VoidCallback onPressed;
+  final bool isEdit;
 
   @override
   Widget build(BuildContext context) {
@@ -44,13 +49,13 @@ class SaveAndStartButton extends StatelessWidget {
           ),
         ),
         iconAlignment: IconAlignment.end,
-        icon: const Icon(
-          Icons.arrow_forward_ios_rounded,
+        icon: Icon(
+          isEdit ? Icons.check : Icons.arrow_forward_ios_rounded,
           color: Colors.white,
           size: 24,
         ),
         label: Text(
-          'حفظ وابدأ',
+          isEdit ? 'حفظ التعديلات' : 'حفظ وابدأ',
           style: GoogleFonts.cairo(
             color: Colors.white,
             fontSize: 18.sp,

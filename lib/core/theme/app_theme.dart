@@ -19,7 +19,7 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
-      scaffoldBackgroundColor: Color(0xFF04100F),
+      scaffoldBackgroundColor: const Color(0xFF04100F),
 
       textSelectionTheme: const TextSelectionThemeData(
         cursorColor: Color(0xFFC7D4D0),

@@ -7,7 +7,6 @@ class SplashBackgroundWidget extends StatelessWidget {
   const SplashBackgroundWidget({super.key, required this.child});
   final Widget child;
 
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -24,7 +23,7 @@ class SplashBackgroundWidget extends StatelessWidget {
                   height: 420.w,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Color(0xFF14B8A6).withValues(alpha: 0.5),
+                    color: const Color(0xFF14B8A6).withValues(alpha: 0.5),
                   ),
                 ),
               ),
@@ -40,7 +39,7 @@ class SplashBackgroundWidget extends StatelessWidget {
                   height: 420.w,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Color(0xFF38BDF8).withValues(alpha: 0.5),
+                    color: const Color(0xFF38BDF8).withValues(alpha: 0.5),
                   ),
                 ),
               ),
@@ -56,13 +55,13 @@ class SplashBackgroundWidget extends StatelessWidget {
                   height: 420.w,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Color(0xFF8B5CF6).withValues(alpha: 0.5),
+                    color: const Color(0xFF8B5CF6).withValues(alpha: 0.5),
                   ),
                 ),
               ),
             ),
 
-            child
+            child,
           ],
         ),
       ),

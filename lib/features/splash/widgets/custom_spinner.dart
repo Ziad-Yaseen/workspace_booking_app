@@ -1,4 +1,5 @@
 import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 class CustomSpinner extends StatefulWidget {
@@ -7,10 +8,10 @@ class CustomSpinner extends StatefulWidget {
   const CustomSpinner({super.key, this.size = 36.0});
 
   @override
-  State<CustomSpinner> createState() => _CustomSpinnerState(); // <-- fixed
+  State<CustomSpinner> createState() => _CustomSpinnerState();
 }
 
-class _CustomSpinnerState extends State<CustomSpinner> // <-- fixed
+class _CustomSpinnerState extends State<CustomSpinner>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
 
@@ -36,9 +37,7 @@ class _CustomSpinnerState extends State<CustomSpinner> // <-- fixed
       child: SizedBox(
         width: widget.size,
         height: widget.size,
-        child: CustomPaint(
-          painter: _SpinnerPainter(),
-        ),
+        child: CustomPaint(painter: _SpinnerPainter()),
       ),
     );
   }
@@ -52,7 +51,6 @@ class _SpinnerPainter extends CustomPainter {
     final radius = size.width / 2 - strokeWidth / 2;
     final rect = Rect.fromCircle(center: center, radius: radius);
 
-    // 1. Background track
     final trackPaint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth
@@ -60,9 +58,8 @@ class _SpinnerPainter extends CustomPainter {
 
     canvas.drawCircle(center, radius, trackPaint);
 
-    // 2. Foreground arc with gradient
-    const startAngle = -pi / 2; // 12 o'clock
-    const sweepAngle = 1.5 * pi; // 270 degrees
+    const startAngle = -pi / 2;
+    const sweepAngle = 1.5 * pi;
 
     final arcPaint = Paint()
       ..style = PaintingStyle.stroke
@@ -72,16 +69,15 @@ class _SpinnerPainter extends CustomPainter {
         startAngle: 0,
         endAngle: sweepAngle,
         colors: [
-          Color(0x0014B8A6), // transparent tail
-          Color(0xFF14B8A6), // solid head
+          Color(0x0014B8A6),
+          Color(0xFF14B8A6),
         ],
-        transform: GradientRotation(startAngle), // align gradient with the arc
+        transform: GradientRotation(startAngle),
       ).createShader(rect);
 
     canvas.drawArc(rect, startAngle, sweepAngle, false, arcPaint);
 
-    // 3. White dot at the head
-    final headAngle = startAngle + sweepAngle;
+    const headAngle = startAngle + sweepAngle;
     final dot = Offset(
       center.dx + radius * cos(headAngle),
       center.dy + radius * sin(headAngle),

@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
@@ -12,6 +13,11 @@ class ReservationDetailsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final now = DateTime.now();
+    final tomorrow = DateTime(now.year, now.month, now.day + 1);
+    final dayNumber = DateFormat('d', 'ar').format(tomorrow);
+    final dayName = DateFormat('EEEE', 'ar').format(tomorrow);
+    final monthName = DateFormat('MMMM', 'ar').format(tomorrow);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24.0),
       child: ClipRRect(
@@ -58,7 +64,11 @@ class ReservationDetailsWidget extends StatelessWidget {
                   ],
                 ),
                 Gap(12.h),
-                const ReservationDetails(),
+                ReservationDetails(
+                  dayName: dayName,
+                  dayNumber: dayNumber,
+                  month: monthName,
+                ),
               ],
             ),
           ),

@@ -7,7 +7,15 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:workspace_booking/features/home/widgets/reservation_for_tomorrow_widget.dart';
 
 class ReservationDetails extends StatelessWidget {
-  const ReservationDetails({super.key});
+  const ReservationDetails({
+    super.key,
+    required this.month,
+    required this.dayNumber,
+    required this.dayName,
+  });
+  final String month;
+  final String dayNumber;
+  final String dayName;
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +57,7 @@ class ReservationDetails extends StatelessWidget {
                 child: Column(
                   children: [
                     Text(
-                      'أكتوبر',
+                      month,
                       style: GoogleFonts.cairo(
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0.6,
@@ -59,7 +67,7 @@ class ReservationDetails extends StatelessWidget {
                     ),
                     // Gap(0.h),
                     Text(
-                      '1',
+                      dayNumber,
                       style: GoogleFonts.cairo(
                         fontWeight: FontWeight.w800,
                         fontSize: 34.sp,
@@ -77,7 +85,7 @@ class ReservationDetails extends StatelessWidget {
             children: [
               Gap(16.h),
               Text(
-                'الخميس',
+                dayName,
                 style: GoogleFonts.cairo(
                   fontWeight: FontWeight.w800,
                   fontSize: 34.sp,

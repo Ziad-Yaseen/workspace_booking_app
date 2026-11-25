@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:workspace_booking/app.dart';
 import 'package:workspace_booking/core/cubit/data_cubit.dart';
@@ -11,6 +12,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final profiles = ProfileRepository();
   final hasProfile = await profiles.load() != null;
+  await initializeDateFormatting('ar');
 
   runApp(
     MultiBlocProvider(

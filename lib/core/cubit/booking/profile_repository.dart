@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
-import '../models/user_profile.dart';
+import '../../../data/models/user_profile.dart';
 
 class ProfileRepository {
   static const _kProfile = 'profile';

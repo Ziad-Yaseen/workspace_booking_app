@@ -3,8 +3,8 @@ import 'package:provider/provider.dart';
 import 'package:workspace_booking/features/onboarding/widgets/onboarding_background.dart';
 
 import '../../../data/repositories/booking_repository.dart';
-import '../../../data/repositories/profile_repository.dart';
-import 'home_view_model.dart';
+import '../../../core/cubit/booking/profile_repository.dart';
+import '../../../core/cubit/booking/home_view_model.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});

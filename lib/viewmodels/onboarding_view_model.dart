@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../core/constants/constants.dart';
 import '../data/models/user_profile.dart';
-import '../data/repositories/profile_repository.dart';
+import '../core/cubit/booking/profile_repository.dart';
 
 class OnboardingViewModel extends ChangeNotifier {
   OnboardingViewModel(this._repo, {UserProfile? existing}) {

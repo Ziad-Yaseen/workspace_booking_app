@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:workspace_booking/core/routes/route_names.dart';
 import 'package:workspace_booking/features/home/screens/home_view.dart';

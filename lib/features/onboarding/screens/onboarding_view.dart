@@ -75,10 +75,10 @@ class _OnboardingViewState extends State<OnboardingView> {
   @override
   Widget build(BuildContext context) {
     return BlocListener<DataCubit, DataState>(
-      listenWhen: (prev, curr) => prev is! DataLoaded && curr is DataLoaded,
+      listenWhen: (prev, curr) => curr is DataLoaded && prev != curr,
       listener: (context, state) {
         _fill((state as DataLoaded).data);
-        if (!widget.isEdit) context.goNamed(RouteNames.home);
+        context.goNamed(RouteNames.home);
       },
       child: OnboardingBackground(
         child: SingleChildScrollView(
@@ -103,7 +103,7 @@ class _OnboardingViewState extends State<OnboardingView> {
                 const TextIconRow(),
                 Gap(28.h),
                 SaveAndStartButton(isEdit: widget.isEdit, onPressed: _save),
-                Gap(8.h),
+                Gap(28.h),
                 if (widget.isEdit)
                   DeleteMyData(
                     onPressed: () {

@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:workspace_booking/features/onboarding/widgets/onboarding_background.dart';
 
 import '../../../data/repositories/booking_repository.dart';
 import '../../../data/repositories/profile_repository.dart';
 import '../../../viewmodels/home_view_model.dart';
-import '../../onboarding/screens/onboarding_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -28,7 +28,7 @@ class _HomeView extends StatelessWidget {
     final vm = context.read<HomeViewModel>();
     final nav = Navigator.of(context);
     await nav.push(MaterialPageRoute(
-      builder: (_) => OnboardingPage(existing: vm.profile),
+      builder: (_) => OnboardingBackground(child: SizedBox()),
     ));
     vm.reloadProfile();
   }

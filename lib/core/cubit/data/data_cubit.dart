@@ -15,7 +15,7 @@ class DataCubit extends Cubit<DataState> {
     emit(data == null ? const DataEmpty() : DataLoaded(data));
   }
 
-  Future<void> saveData({
+  Future<bool> saveData({
     required String arabicName,
     required String englishName,
     required String phoneNumber,
@@ -42,7 +42,7 @@ class DataCubit extends Cubit<DataState> {
 
     if (errors.isNotEmpty) {
       emit(DataInvalid(errors));
-      return;
+      return false;
     }
 
     final data = UserData(
@@ -60,6 +60,7 @@ class DataCubit extends Cubit<DataState> {
 
     await _storage.saveData(data);
     emit(DataLoaded(data));
+    return true;
   }
 
   void clearError(DataField field) {

@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:workspace_booking/core/cubit/data_state.dart';
-import 'package:workspace_booking/core/cubit/form_selection.dart';
+import 'package:workspace_booking/core/cubit/data/data_state.dart';
+import 'package:workspace_booking/core/cubit/form_selection/form_selection.dart';
 
 class FormSelectionCubit extends Cubit<FormSelection> {
   FormSelectionCubit() : super(const FormSelection());

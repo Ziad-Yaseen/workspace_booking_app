@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:workspace_booking/core/cubit/data_state.dart';
+import 'package:workspace_booking/core/cubit/data/data_state.dart';
 
 class FormSelection extends Equatable {
   final Age age;

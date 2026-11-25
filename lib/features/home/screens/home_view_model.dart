@@ -3,17 +3,17 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-import '../core/constants/constants.dart';
-import '../data/models/user_profile.dart';
-import '../data/repositories/booking_repository.dart';
-import '../data/repositories/profile_repository.dart';
+import '../../../core/constants/constants.dart';
+import '../../../data/models/user_profile.dart';
+import '../../../data/repositories/booking_repository.dart';
+import '../../../data/repositories/profile_repository.dart';
 
 enum Availability { ready, booked, closedTime, blockedDay }
 
 class StatusMessage {
   const StatusMessage(this.ok, this.text);
   final bool ok;
-  final String text;
+  final String text; 
 }
 
 class HomeViewModel extends ChangeNotifier {

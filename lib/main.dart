@@ -2,8 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:workspace_booking/app.dart';
-import 'package:workspace_booking/core/cubit/data_cubit.dart';
-import 'package:workspace_booking/core/cubit/form_selection_cubit.dart';
+import 'package:workspace_booking/core/cubit/data/data_cubit.dart';
+import 'package:workspace_booking/core/cubit/form_selection/form_selection_cubit.dart';
 import 'package:workspace_booking/core/services/secure_storage_service.dart';
 
 import 'data/repositories/profile_repository.dart';

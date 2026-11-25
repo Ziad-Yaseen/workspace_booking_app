@@ -4,7 +4,7 @@ import 'package:workspace_booking/features/onboarding/widgets/onboarding_backgro
 
 import '../../../data/repositories/booking_repository.dart';
 import '../../../data/repositories/profile_repository.dart';
-import '../../../viewmodels/home_view_model.dart';
+import 'home_view_model.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});

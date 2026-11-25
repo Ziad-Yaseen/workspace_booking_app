@@ -1,4 +1,4 @@
-import 'package:workspace_booking/core/cubit/data_state.dart';
+import 'package:workspace_booking/core/cubit/data/data_state.dart';
 import 'package:workspace_booking/core/helpers/secure_storage_helper.dart';
 
 class SecureStorageService {

@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:workspace_booking/core/constants/app_keys.dart';
-import 'package:workspace_booking/core/cubit/data_state.dart';
+import 'package:workspace_booking/core/cubit/data/data_state.dart';
 
 class SecureStorageHelper {
   final FlutterSecureStorage _storage;

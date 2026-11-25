@@ -12,12 +12,19 @@ class TextFieldLabel extends StatelessWidget {
     this.keyboardType,
     this.textAlign = TextAlign.start,
     this.suffixIcon,
+    this.controller,
+    this.errorText,
+    this.onChanged,
   });
+
   final String label;
   final String hint;
   final TextInputType? keyboardType;
   final TextAlign textAlign;
   final IconData? suffixIcon;
+  final TextEditingController? controller;
+  final String? errorText;
+  final ValueChanged<String>? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -33,14 +40,13 @@ class TextFieldLabel extends StatelessWidget {
         ),
         Gap(8.h),
         CustomTextField(
+          controller: controller,
           textAlign: textAlign,
-          // initial: null,
           keyboard: keyboardType,
           suffixIcon: suffixIcon,
-          onChanged: (String value) {},
-          validator: null,
+          onChanged: onChanged,
           label: hint,
-          initial: '',
+          errorText: errorText,
         ),
       ],
     );

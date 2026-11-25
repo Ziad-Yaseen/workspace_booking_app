@@ -1,8 +1,10 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
 import 'package:workspace_booking/app.dart';
+import 'package:workspace_booking/core/cubit/data_cubit.dart';
+import 'package:workspace_booking/core/cubit/form_selection_cubit.dart';
+import 'package:workspace_booking/core/services/secure_storage_service.dart';
 
-import 'data/repositories/booking_repository.dart';
 import 'data/repositories/profile_repository.dart';
 
 Future<void> main() async {
@@ -11,10 +13,12 @@ Future<void> main() async {
   final hasProfile = await profiles.load() != null;
 
   runApp(
-    MultiProvider(
+    MultiBlocProvider(
       providers: [
-        Provider<ProfileRepository>.value(value: profiles),
-        Provider<BookingRepository>(create: (_) => BookingRepository()),
+        BlocProvider(
+          create: (_) => DataCubit(SecureStorageService())..loadData(),
+        ),
+        BlocProvider(create: (_) => FormSelectionCubit()),
       ],
       child: WorkspaceBooking(hasProfile: hasProfile),
     ),

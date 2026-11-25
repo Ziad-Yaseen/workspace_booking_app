@@ -21,7 +21,7 @@ class FormConfig {
   static const eGovernorate1 = 'entry.466011976';
   static const eGovernorate2 = 'entry.1476012215';
 
-  static const openHour = 22;
+  static const openHour = 13;
 
   static const blockedWeekday = DateTime.thursday;
 }

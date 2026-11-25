@@ -2,24 +2,27 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-class AppDropdownWidget extends StatelessWidget {
+class AppDropdownWidget<T> extends StatelessWidget {
   const AppDropdownWidget({
     super.key,
     required this.items,
-    required this.label,
+    required this.itemLabel,
     required this.onChanged,
     required this.value,
-    this.validator,
+    this.errorText,
+    this.hint,
   });
-  final String? value;
-  final List<String> items;
-  final String label;
-  final ValueChanged<String> onChanged;
-  final String? Function(String?)? validator;
+
+  final T? value;
+  final List<T> items;
+  final String Function(T) itemLabel;
+  final ValueChanged<T?> onChanged;
+  final String? errorText;
+  final String? hint;
 
   @override
   Widget build(BuildContext context) {
-    return DropdownButtonFormField<String>(
+    return DropdownButtonFormField<T>(
       key: ValueKey(value),
       initialValue: value,
       isExpanded: true,
@@ -29,27 +32,38 @@ class AppDropdownWidget extends StatelessWidget {
       ),
       dropdownColor: const Color(0xFF1F2C2B),
       borderRadius: BorderRadius.circular(16.r),
-      decoration: InputDecoration(
-        // labelText: label,
-        // border: const OutlineInputBorder(),
-      ),
-      selectedItemBuilder: (BuildContext context) {
-        return items.map<Widget>((String item) {
-          return Text(
-            item,
-            style: GoogleFonts.cairo(
-              color: const Color(0xFFD7E6E3),
-              fontSize: 14.sp,
-              fontWeight: FontWeight.w400,
+      hint: hint == null
+          ? null
+          : Text(
+              hint!,
+              style: GoogleFonts.cairo(
+                color: const Color(0xFF859490),
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w400,
+              ),
+              overflow: TextOverflow.ellipsis,
             ),
-            overflow: TextOverflow.ellipsis,
-          );
-        }).toList();
-      },
+      decoration: InputDecoration(
+        errorText: errorText,
+        errorStyle: GoogleFonts.cairo(fontSize: 12.sp),
+      ),
+      selectedItemBuilder: (context) => items
+          .map<Widget>(
+            (item) => Text(
+              itemLabel(item),
+              style: GoogleFonts.cairo(
+                color: const Color(0xFFD7E6E3),
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w400,
+              ),
+              overflow: TextOverflow.ellipsis,
+            ),
+          )
+          .toList(),
       items: items.map((i) {
         final isSelected = value == i;
 
-        return DropdownMenuItem<String>(
+        return DropdownMenuItem<T>(
           value: i,
           child: Container(
             width: double.infinity,
@@ -71,7 +85,7 @@ class AppDropdownWidget extends StatelessWidget {
                 ],
                 Expanded(
                   child: Text(
-                    i,
+                    itemLabel(i),
                     style: GoogleFonts.cairo(
                       color: isSelected
                           ? const Color(0xFF4DB6AC)
@@ -89,10 +103,7 @@ class AppDropdownWidget extends StatelessWidget {
           ),
         );
       }).toList(),
-      onChanged: (v) {
-        if (v != null) onChanged(v);
-      },
-      validator: validator,
+      onChanged: onChanged,
     );
   }
 }

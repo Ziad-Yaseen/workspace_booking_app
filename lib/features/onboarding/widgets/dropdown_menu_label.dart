@@ -4,20 +4,25 @@ import 'package:gap/gap.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:workspace_booking/features/onboarding/widgets/app_dropdown_widget.dart';
 
-class DropdownMenuLabel extends StatelessWidget {
+class DropdownMenuLabel<T> extends StatelessWidget {
   const DropdownMenuLabel({
     super.key,
     required this.label,
     required this.items,
+    required this.itemLabel,
     required this.onChanged,
     required this.value,
-    this.validator,
+    this.errorText,
+    this.hint,
   });
+
   final String label;
-  final String? value;
-  final List<String> items;
-  final ValueChanged<String> onChanged;
-  final String? Function(String?)? validator;
+  final T? value;
+  final List<T> items;
+  final String Function(T) itemLabel;
+  final ValueChanged<T?> onChanged;
+  final String? errorText;
+  final String? hint;
 
   @override
   Widget build(BuildContext context) {
@@ -32,11 +37,13 @@ class DropdownMenuLabel extends StatelessWidget {
           ),
         ),
         Gap(8.h),
-        AppDropdownWidget(
+        AppDropdownWidget<T>(
           items: items,
-          label: label,
+          itemLabel: itemLabel,
           onChanged: onChanged,
           value: value,
+          errorText: errorText,
+          hint: hint ?? 'اختار $label',
         ),
       ],
     );
